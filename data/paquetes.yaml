@@ -1387,3 +1387,12 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 2
   vigente: yes
   hexlogo: "https://harmonize-tools.github.io/land4health/logo.png"
+- nombre: "pobecu"
+  url: "https://cran.r-project.org/package=pobecu"
+  descripcion: "Provee las estimaciones y proyecciones oficiales de población del Ecuador publicadas por el INEC (Revisión 2024): nacionales (1950-2050), provinciales (1990-2035) y cantonales (2010-2035), por sexo, edad y área urbana/rural. Como el INEC no publica proyecciones por parroquia, incluye una estimación parroquial (2010-2035) que distribuye la proyección cantonal oficial usando los censos de 2010 y 2022. Suma utilidades para calcular tasas e integración nativa con geoecu para mapear la población en provincias, cantones y parroquias."
+  autores: "Ronald Fabricio Salas Guerrero"
+  pais: "Ecuador"
+  categoria: 1
+  subcategoria: censos
+  vigente: yes
+  hexlogo: "https://github.com/f-slg/pobecu/raw/main/man/figures/logo.png"
