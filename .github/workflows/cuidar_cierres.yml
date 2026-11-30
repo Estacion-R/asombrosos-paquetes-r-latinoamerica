@@ -1,0 +1,35 @@
+# Guardián del flujo: reabre propuestas ('agregar paquete') cerradas sin veredicto.
+# Nació tras #145/#146 (nov 2026): dos propuestas se cerraron sin procesar y se perdieron.
+name: Cuidar cierres sin veredicto
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  revisar:
+    if: contains(github.event.issue.labels.*.name, 'agregar paquete')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reabrir propuestas cerradas sin veredicto
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const labels = context.payload.issue.labels.map(l => l.name);
+            const veredictos = ['aprobado', 'rechazado', 'necesita-info'];
+            if (labels.some(l => veredictos.includes(l))) {
+              core.info(`Cierre con veredicto (${labels.join(', ')}): no se toca.`);
+              return;
+            }
+            const num = context.payload.issue.number;
+            await github.rest.issues.reopen({ ...context.repo, issue_number: num });
+            await github.rest.issues.createComment({
+              ...context.repo,
+              issue_number: num,
+              body: '⚠️ Esta propuesta se cerró **sin veredicto** (`aprobado`, `rechazado` o `necesita-info`). ' +
+                    'La reabrimos automáticamente para que no se pierda.\n\n' +
+                    'Si el cierre fue intencional, agregá el label correspondiente y volvé a cerrar.'
+            });
