@@ -21,6 +21,8 @@ Un paquete entra al catálogo si cumple **todos** estos requisitos:
 
 Recibirás una confirmación automática. Revisamos las propuestas todos los lunes.
 
+Las propuestas quedan abiertas hasta tener un veredicto (`aprobado` o `rechazado`) y se cierran recién al entrar al catálogo. Un guardián automático reabre cualquier propuesta que se cierre sin veredicto, para que ninguna se pierda.
+
 ### Opción 2: Pull Request
 
 1. Editá [`data/paquetes.yaml`](data/paquetes.yaml) agregando una entrada nueva siguiendo el esquema de abajo
