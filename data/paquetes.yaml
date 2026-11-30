@@ -1396,3 +1396,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   subcategoria: censos
   vigente: yes
   hexlogo: "https://github.com/f-slg/pobecu/raw/main/man/figures/logo.png"
+- nombre: "DeductiveR"
+  url: "https://CRAN.R-project.org/package=DeductiveR"
+  descripcion: "Permite la aplicación del Método Racional Deductivo propuesto por Campos a series temporales de datos hidrológicos, para relleno de gaps a escala mensual. Incluye funciones para obtener gráficos y estadísticos de los resultados. Incluso existe una plataforma shiny desarrollada para su aplicación: https://aam1203.shinyapps.io/DeductiveR_App_V3_1/"
+  autores: "Alonso Arriagada"
+  pais: "Chile"
+  categoria: 4
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/Alobondo/DeductiveR/main/man/Figures/DeductiveR_Logo.png"
