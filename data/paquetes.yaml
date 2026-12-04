@@ -1412,3 +1412,10 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 4
   vigente: yes
   hexlogo: "https://raw.githubusercontent.com/Alobondo/Time.R/main/man/Figures/Time.R_logo.png"
+- nombre: "gchartsmap"
+  url: "https://cran.r-project.org/package=gchartsmap"
+  descripcion: "Presentado en LatinR 2026. Descarga los límites geográficos que usa Google Charts (los mismos de servicios como Google Trends) y los devuelve como objetos Simple Features (sf) listos para mapear en R."
+  autores: "Oscar de León"
+  pais: "Guatemala"
+  categoria: 2
+  vigente: yes
