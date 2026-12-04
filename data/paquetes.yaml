@@ -1442,3 +1442,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   pais: "Colombia"
   categoria: 12
   vigente: yes
+- nombre: "GeneExprLupusMx"
+  url: "https://eveliacoss.github.io/GeneExprLupusMx/"
+  descripcion: "Presentado en LatinR 2026. Paquete de datos con perfiles transcriptómicos (RNA-seq) de 33 mujeres mexicanas con y sin lupus eritematoso sistémico, junto a lecciones bilingües (español e inglés) que reproducen paso a paso el análisis, de la estadística descriptiva a la expresión diferencial."
+  autores: "Evelia Coss"
+  pais: "México"
+  categoria: 7
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/EveliaCoss/GeneExprLupusMx/main/man/figures/logo.png"
