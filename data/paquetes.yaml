@@ -1435,3 +1435,10 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 5
   vigente: yes
   hexlogo: "https://raw.githubusercontent.com/andres-vidal/ppforest2-r/main/man/figures/logo.png"
+- nombre: "bioeviR"
+  url: "https://github.com/Gustavo-Bruges/bioeviR"
+  descripcion: "Presentado en LatinR 2026. Reconstruye redes biológicas multicapa integrando evidencia de PubMed, Gene Ontology, UniProt, STRING, JASPAR y bases farmacológicas, con trazabilidad completa de la fuente de cada arista. Pensado para biología de sistemas, farmacología de redes y reposicionamiento de fármacos."
+  autores: "Gustavo Bruges y Fernando Hernández"
+  pais: "Colombia"
+  categoria: 12
+  vigente: yes
