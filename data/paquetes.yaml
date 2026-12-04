@@ -1419,3 +1419,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   pais: "Guatemala"
   categoria: 2
   vigente: yes
+- nombre: "SpatFD"
+  url: "https://cran.r-project.org/package=SpatFD"
+  descripcion: "Presentado en LatinR 2026. Geoestadística funcional: kriging y cokriging funcional, simulación y diseño óptimo de muestreo para predecir curvas completas en ubicaciones no observadas, con funciones para graficar y mapear las predicciones."
+  autores: "Martha Patricia Bohorquez Castañeda, Diego Sandoval, Angie Villamil, Samuel Sanchez, Rubén Guevara, Ramón Giraldo y Jorge Mateu"
+  pais: "Colombia"
+  categoria: 5
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/cran/SpatFD/master/man/figures/logo.png"
