@@ -1481,3 +1481,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 5
   vigente: yes
   hexlogo: "https://raw.githubusercontent.com/fhernanb/ZeroOneDists/main/man/figures/logo.png"
+- nombre: "stests"
+  url: "https://fhernanb.github.io/stests/"
+  descripcion: "Colección de funciones para realizar diversas pruebas estadísticas de hipótesis."
+  autores: "Freddy Hernández-Barajas"
+  pais: "Colombia"
+  categoria: 5
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/fhernanb/stests/master/docs/logo.png"
