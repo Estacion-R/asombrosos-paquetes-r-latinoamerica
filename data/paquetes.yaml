@@ -1450,3 +1450,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 7
   vigente: yes
   hexlogo: "https://raw.githubusercontent.com/EveliaCoss/GeneExprLupusMx/main/man/figures/logo.png"
+- nombre: "metadocencia"
+  url: "https://metadocencia.github.io/metadocencia/"
+  descripcion: "Presentado en LatinR 2026. Extensión de Quarto con la identidad visual de MetaDocencia (colores, tipografías y logo en un único _brand.yml) para reportes HTML y PDF, notas y presentaciones, con funciones para crear y actualizar documentos y una paleta para ggplot2. Un ejemplo de paquete como infraestructura institucional."
+  autores: "Jesica Formoso"
+  pais: "Argentina"
+  categoria: 13
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/metadocencia/metadocencia/main/man/figures/logo.png"
