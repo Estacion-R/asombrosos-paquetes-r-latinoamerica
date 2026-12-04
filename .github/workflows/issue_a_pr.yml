@@ -126,7 +126,7 @@ jobs:
               body: [
                 `Agrega el paquete **${nombre}** al catálogo.`,
                 '',
-                `Cierra #${issue.number}`,
+                `Closes #${issue.number}`, // keyword en inglés: GitHub no reconoce "Cierra" y el issue no se cierra al mergear
                 '',
                 `| Campo | Valor |`,
                 `|-------|-------|`,
