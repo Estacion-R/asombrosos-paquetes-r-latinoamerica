@@ -1466,3 +1466,10 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 5
   vigente: yes
   hexlogo: "https://raw.githubusercontent.com/fhernanb/DiscreteDists/main/man/figures/logo.png"
+- nombre: "RelDists"
+  url: "https://fhernanb.github.io/RelDists/"
+  descripcion: "Estimación de parámetros y modelos de regresión para familias de distribuciones de confiabilidad (las revisadas por Almalki y Nadarajah, 2014), integradas con GAMLSS."
+  autores: "Freddy Hernández-Barajas"
+  pais: "Colombia"
+  categoria: 5
+  vigente: yes
