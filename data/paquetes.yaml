@@ -1427,3 +1427,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 5
   vigente: yes
   hexlogo: "https://raw.githubusercontent.com/cran/SpatFD/master/man/figures/logo.png"
+- nombre: "ppforest2"
+  url: "https://cran.r-project.org/package=ppforest2"
+  descripcion: "Presentado en LatinR 2026. Árboles de decisión oblicuos y bosques aleatorios basados en projection pursuit: cada partición usa combinaciones lineales de variables, lo que aprovecha la correlación entre ellas para separar mejor los grupos. Sucesor del paquete PPforest."
+  autores: "Andrés Vidal y Natalia da Silva"
+  pais: "Uruguay"
+  categoria: 5
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/andres-vidal/ppforest2-r/main/man/figures/logo.png"
