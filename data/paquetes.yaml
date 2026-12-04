@@ -1473,3 +1473,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   pais: "Colombia"
   categoria: 5
   vigente: yes
+- nombre: "ZeroOneDists"
+  url: "https://cran.r-project.org/package=ZeroOneDists"
+  descripcion: "Implementa nuevas distribuciones estadísticas en el intervalo (0, 1), útiles para modelar proporciones y tasas, cada una con una función de familia para estimar parámetros con GAMLSS."
+  autores: "Freddy Hernández-Barajas"
+  pais: "Colombia"
+  categoria: 5
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/fhernanb/ZeroOneDists/main/man/figures/logo.png"
