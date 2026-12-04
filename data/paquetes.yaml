@@ -1458,3 +1458,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 13
   vigente: yes
   hexlogo: "https://raw.githubusercontent.com/metadocencia/metadocencia/main/man/figures/logo.png"
+- nombre: "DiscreteDists"
+  url: "https://cran.r-project.org/package=DiscreteDists"
+  descripcion: "Presentado en LatinR 2026. Implementa nuevas distribuciones estadísticas discretas (como la Poisson-Lindley generalizada), cada una con sus funciones tradicionales y una función de familia para estimar parámetros en el marco de GAMLSS."
+  autores: "Freddy Hernández-Barajas"
+  pais: "Colombia"
+  categoria: 5
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/fhernanb/DiscreteDists/main/man/figures/logo.png"
