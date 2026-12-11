@@ -9,6 +9,12 @@ permissions:
   pull-requests: write
   issues: write
 
+# Un solo run por issue a la vez: si `aprobado` se agrega dos veces,
+# el run previo se cancela y no quedan PRs duplicados ni 409 de carrera.
+concurrency:
+  group: issue-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
 jobs:
   crear-pr:
     if: github.event.label.name == 'aprobado'
@@ -53,6 +59,22 @@ jobs:
               return;
             }
 
+            // Guard anti-duplicado: si ya hay un PR abierto para este paquete, no crear otro
+            // (cubre el doble etiquetado de `aprobado` y propuestas repetidas)
+            const { data: prsAbiertos } = await github.rest.pulls.list({
+              ...context.repo,
+              state: 'open',
+              per_page: 100
+            });
+            if (prsAbiertos.some(p => p.title === `📦 Agregar: ${nombre}`)) {
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: issue.number,
+                body: 'ℹ️ Ya existe un PR abierto para este paquete (doble etiquetado de `aprobado` o propuesta repetida). No se creó otro PR.'
+              });
+              return;
+            }
+
             // Número de categoría (el dropdown tiene formato "1 - Nombre")
             const catMatch = catRaw ? catRaw.match(/^(\d+)/) : null;
             const categoria = catMatch ? parseInt(catMatch[1]) : 3;
@@ -85,8 +107,17 @@ jobs:
             const contenidoActual = Buffer.from(archivo.content, 'base64').toString('utf8');
             const contenidoNuevo  = contenidoActual.trimEnd() + entry + '\n';
 
+            // Contar paquetes y países del YAML resultante (para los badges del README)
+            const pkgCount = (contenidoNuevo.match(/^- nombre:/gm) || []).length;
+            const paisesSet = new Set();
+            for (const m of contenidoNuevo.matchAll(/^\s+pais:\s*(.+)$/gm)) {
+              const p = m[1].trim().replace(/^"+|"+$/g, '');
+              if (p && p !== 'No especificado') paisesSet.add(p);
+            }
+
             // Crear rama desde main
             const branch = `paquete/${nombre.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-')}`;
+            let branchFinal = branch;
 
             const { data: mainRef } = await github.rest.git.getRef({
               ...context.repo,
@@ -100,11 +131,12 @@ jobs:
                 sha: mainRef.object.sha
               });
             } catch (e) {
-              // La rama ya existe — agregar timestamp para hacerla única
+              // La rama ya existe — usar la rama con timestamp (en el commit y en el PR)
               const ts = Date.now();
+              branchFinal = `${branch}-${ts}`;
               await github.rest.git.createRef({
                 ...context.repo,
-                ref: `refs/heads/${branch}-${ts}`,
+                ref: `refs/heads/${branchFinal}`,
                 sha: mainRef.object.sha
               });
             }
@@ -115,9 +147,29 @@ jobs:
               path: 'data/paquetes.yaml',
               message: `data: agregar paquete ${nombre} (issue #${issue.number})`,
               content: Buffer.from(contenidoNuevo).toString('base64'),
-              branch: branch,
+              branch: branchFinal,
               sha: archivo.sha
             });
+
+            // Actualizar los badges del README con los conteos del YAML resultante
+            const { data: readme } = await github.rest.repos.getContent({
+              ...context.repo,
+              path: 'README.md'
+            });
+            const readmeActual = Buffer.from(readme.content, 'base64').toString('utf8');
+            const readmeNuevo = readmeActual
+              .replace(/(badge\/paquetes-)\d+/, `$1${pkgCount}`)
+              .replace(/(badge\/países-)\d+/, `$1${paisesSet.size}`);
+            if (readmeNuevo !== readmeActual) {
+              await github.rest.repos.createOrUpdateFileContents({
+                ...context.repo,
+                path: 'README.md',
+                message: `docs: badges al día — ${pkgCount} paquetes, ${paisesSet.size} países (issue #${issue.number})`,
+                content: Buffer.from(readmeNuevo).toString('base64'),
+                branch: branchFinal,
+                sha: readme.sha
+              });
+            }
 
             // Abrir el PR
             const { data: pr } = await github.rest.pulls.create({
@@ -126,7 +178,7 @@ jobs:
               body: [
                 `Agrega el paquete **${nombre}** al catálogo.`,
                 '',
-                `Closes #${issue.number}`, // keyword en inglés: GitHub no reconoce "Cierra" y el issue no se cierra al mergear
+                `Closes #${issue.number}`,
                 '',
                 `| Campo | Valor |`,
                 `|-------|-------|`,
@@ -135,7 +187,7 @@ jobs:
                 `| Autores | ${autores} |`,
                 `| URL | ${url} |`,
               ].join('\n'),
-              head: branch,
+              head: branchFinal,
               base: 'main'
             });
 
