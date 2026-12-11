@@ -7,8 +7,8 @@
 Una lista curada de paquetes R desarrollados por personas de Latinoamérica  
 para el acceso, procesamiento, visualización y comunicación de datos.
 
-[![Paquetes](https://img.shields.io/badge/paquetes-135-blue?style=flat-square)](data/paquetes.yaml)
-[![Países](https://img.shields.io/badge/países-10-green?style=flat-square)](#)
+[![Paquetes](https://img.shields.io/badge/paquetes-170-blue?style=flat-square)](data/paquetes.yaml)
+[![Países](https://img.shields.io/badge/países-11-green?style=flat-square)](#)
 [![Contribuciones bienvenidas](https://img.shields.io/badge/contribuciones-bienvenidas-brightgreen?style=flat-square)](CONTRIBUTING.md)
 [![Código de conducta](https://img.shields.io/badge/código%20de%20conducta-Contributor%20Covenant-purple?style=flat-square)](CODE_OF_CONDUCT.md)
 [![CC BY 4.0](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey?style=flat-square)](http://creativecommons.org/licenses/by/4.0/)
