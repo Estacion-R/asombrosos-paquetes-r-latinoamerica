@@ -1497,3 +1497,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 4
   vigente: yes
   hexlogo: "https://raw.githubusercontent.com/cran/gtfs2gps/master/man/figures/logo.png"
+- nombre: "gtfs2emis"
+  url: "https://ipea.github.io/gtfs2emis/"
+  descripcion: "Modelo bottom-up para estimar niveles de emisión de sistemas de transporte público a partir de datos GTFS, a alta resolución espacial y temporal, según características de la flota (edad, tecnología, combustible, etapa Euro). Con paper en Transportation Research Part D (Vieira, Pereira y Andrade, 2023). Depende de gtfstools y gtfs2gps."
+  autores: "João Bazzo, Rafael H. M. Pereira, Pedro R. Andrade, Ipea - Institute for Applied Economic Research"
+  pais: "Brasil"
+  categoria: 4
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/cran/gtfs2emis/master/man/figures/logo.png"
