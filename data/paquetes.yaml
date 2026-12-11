@@ -1489,3 +1489,11 @@ Categoría propuesta: Inteligencia Artificial/LLMs."
   categoria: 5
   vigente: yes
   hexlogo: "https://raw.githubusercontent.com/fhernanb/stests/master/docs/logo.png"
+- nombre: "gtfs2gps"
+  url: "https://ipea.github.io/gtfs2gps/"
+  descripcion: "Convierte datos de transporte en formato GTFS a registros tipo GPS en formato data.table, con funciones para post-procesarlos (por ejemplo, a formato simple features) para análisis y visualización. Es parte de la familia IPEA de paquetes GTFS junto con gtfstools y gtfs2emis."
+  autores: "Rafael H. M. Pereira, Pedro R. Andrade, João Bazzo, Ipea - Institute for Applied Economic Research"
+  pais: "Brasil"
+  categoria: 4
+  vigente: yes
+  hexlogo: "https://raw.githubusercontent.com/cran/gtfs2gps/master/man/figures/logo.png"
